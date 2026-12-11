@@ -63,9 +63,9 @@
       background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.19);
       border-radius: 22px; padding: 28px; box-shadow: 0 25px 65px rgba(0,0,0,.18);
     }
-    .profile-mark {
-      width: 88px; height: 88px; display: grid; place-items: center; border-radius: 22px;
-      background: var(--ice); color: var(--purple); font-size: 2rem; font-weight: 900; letter-spacing: -.06em;
+    .profile-photo {
+      width: 112px; height: 112px; display: block; object-fit: cover; object-position: center 35%;
+      border-radius: 50%; border: 4px solid var(--ice); box-shadow: 0 8px 24px rgba(0,0,0,.22);
       margin-bottom: 22px;
     }
     .profile-card h2 { margin: 0 0 5px; font-size: 1.35rem; }
@@ -164,7 +164,7 @@
         </div>
       </div>
       <aside class="profile-card">
-        <div class="profile-mark">PB</div>
+        <img class="profile-photo" src="profile.jpg" alt="Portrait of Prem Bhadoriya">
         <h2>Prem Bhadoriya</h2>
         <p>Accountant | Aspiring Data Analyst</p>
         <div class="quick-facts">
