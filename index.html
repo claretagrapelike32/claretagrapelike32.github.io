@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prem Bhadoriya — Accountant and aspiring Data Analyst. Explore finance, Excel, SQL and Power BI projects.">
+  <title>Prem Bhadoriya | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --purple: #603F83;
+      --ice: #C1CECF;
+      --navy: #142B49;
+      --white: #FFFFFF;
+      --ink: #263746;
+      --muted: #61717D;
+      --surface: #F5F7F7;
+      --border: rgba(20, 43, 73, .12);
+      --shadow: 0 18px 45px rgba(20, 43, 73, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--navy); font-weight: 850; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: .91rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--purple); }
+    .hero {
+      color: var(--white);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(193,206,207,.24), transparent 28%),
+        radial-gradient(circle at 10% 90%, rgba(193,206,207,.16), transparent 30%),
+        linear-gradient(130deg, #142B49 0%, #392D59 48%, #603F83 100%);
+      padding: 105px 0 100px;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--ice); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    .eyebrow:before { content: ""; width: 26px; height: 2px; background: var(--ice); }
+    h1 { margin: 18px 0 18px; font-size: clamp(2.7rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.055em; }
+    h1 span { color: var(--ice); }
+    .hero-copy { max-width: 650px; color: rgba(255,255,255,.82); font-size: 1.08rem; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 9px; font-weight: 750; font-size: .93rem; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.16); }
+    .btn-light { color: var(--navy); background: var(--ice); }
+    .btn-outline { color: var(--white); border: 1px solid rgba(255,255,255,.45); }
+    .profile-card {
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.19);
+      border-radius: 22px; padding: 28px; box-shadow: 0 25px 65px rgba(0,0,0,.18);
+    }
+    .profile-mark {
+      width: 88px; height: 88px; display: grid; place-items: center; border-radius: 22px;
+      background: var(--ice); color: var(--purple); font-size: 2rem; font-weight: 900; letter-spacing: -.06em;
+      margin-bottom: 22px;
+    }
+    .profile-card h2 { margin: 0 0 5px; font-size: 1.35rem; }
+    .profile-card p { margin: 0; color: rgba(255,255,255,.72); }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .fact { padding: 13px; border-radius: 12px; background: rgba(255,255,255,.08); }
+    .fact strong { display: block; color: var(--ice); font-size: 1.05rem; }
+    .fact small { color: rgba(255,255,255,.7); }
+    section { padding: 82px 0; }
+    .section-heading { margin-bottom: 32px; }
+    .section-kicker { color: var(--purple); font-size: .76rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 850; }
+    h2.section-title { color: var(--navy); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -.045em; margin: 8px 0 10px; }
+    .section-intro { max-width: 690px; color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: stretch; }
+    .panel { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 27px; box-shadow: var(--shadow); }
+    .panel p { margin-top: 0; color: var(--muted); }
+    .highlight-panel { background: var(--ice); border: 0; }
+    .highlight-panel h3 { color: var(--navy); margin-top: 0; }
+    .highlight-panel p { color: #435865; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .tag { display: inline-block; background: rgba(96,63,131,.1); color: var(--purple); border: 1px solid rgba(96,63,131,.13); padding: 7px 11px; border-radius: 999px; font-size: .82rem; font-weight: 750; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 23px; }
+    .skill-card h3 { color: var(--navy); margin: 0 0 9px; }
+    .skill-card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .projects { background: #E9EEEE; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .project-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+    .project-top { padding: 25px 25px 20px; background: linear-gradient(135deg, var(--purple), #47345F); color: var(--white); }
+    .project-top.alt { background: linear-gradient(135deg, #AEBFC0, var(--ice)); color: var(--navy); }
+    .project-label { font-size: .72rem; font-weight: 850; text-transform: uppercase; letter-spacing: .15em; opacity: .8; }
+    .project-top h3 { margin: 9px 0 4px; font-size: 1.35rem; line-height: 1.25; }
+    .project-top p { margin: 0; opacity: .82; font-size: .9rem; }
+    .project-body { padding: 24px 25px 26px; }
+    .project-body p { color: var(--muted); margin-top: 0; }
+    .project-body ul { padding-left: 19px; color: var(--muted); }
+    .project-body li { margin: 7px 0; }
+    .project-metric { color: var(--purple); font-weight: 850; }
+    .project-link { display: inline-flex; margin-top: 8px; color: var(--purple); font-weight: 800; }
+    .experience-card { border-left: 4px solid var(--purple); }
+    .experience-card h3 { margin: 0; color: var(--navy); }
+    .experience-meta { color: var(--purple); font-weight: 750; font-size: .9rem; margin: 5px 0 14px; }
+    .experience-card ul { color: var(--muted); padding-left: 20px; }
+    .contact { color: var(--white); background: linear-gradient(130deg, #142B49, #603F83); }
+    .contact .section-kicker { color: var(--ice); }
+    .contact h2.section-title { color: var(--white); }
+    .contact .section-intro { color: rgba(255,255,255,.76); }
+    .contact-box { margin-top: 28px; padding: 25px; border-radius: 17px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .contact-box p { margin: 0; color: rgba(255,255,255,.82); }
+    .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-links a { padding: 9px 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); font-size: .86rem; font-weight: 750; }
+    .social-links a:hover { background: var(--ice); color: var(--navy); }
+    footer { background: #101F34; color: rgba(255,255,255,.62); padding: 22px 0; font-size: .85rem; text-align: center; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0; }
+      .profile-card { max-width: 480px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 13px; }
+    }
+    @media (max-width: 580px) {
+      .container { width: min(100% - 30px, 1120px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      .nav-links { font-size: .85rem; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+      section { padding: 62px 0; }
+      .contact-box { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home">PREM<span>.</span></a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Accounting · Data · Business</div>
+        <h1>Hi, I'm Prem<br><span>Bhadoriya.</span></h1>
+        <p class="hero-copy">B.Com graduate with 2 years of accounting experience and hands-on skills in SQL, Advanced Excel and Power BI. I turn financial and business data into clear reports, useful insights and practical dashboards.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#projects">Explore my projects</a>
+          <a class="btn btn-outline" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="profile-mark">PB</div>
+        <h2>Prem Bhadoriya</h2>
+        <p>Accountant | Aspiring Data Analyst</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>2+ years</strong><small>Accounting experience</small></div>
+          <div class="fact"><strong>3 core tools</strong><small>SQL · Excel · Power BI</small></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">About me</div>
+          <h2 class="section-title">Connecting accounting experience with data analytics.</h2>
+          <p class="section-intro">My background in accounting gives me a practical understanding of financial records, reconciliations and reporting. I am building on that foundation with data analysis tools to answer business questions and communicate findings clearly.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I have worked with day-to-day accounting transactions, bank reconciliation, GST-related work and Excel-based MIS reporting. Alongside my accounting experience, I have completed hands-on projects using MySQL, Excel and Power BI.</p>
+            <p>I enjoy working with structured data, checking accuracy, identifying trends and presenting information in a way that supports better decisions.</p>
+            <div class="tag-list">
+              <span class="tag">Data cleaning</span><span class="tag">Financial analysis</span>
+              <span class="tag">Reconciliation</span><span class="tag">KPI reporting</span>
+            </div>
+          </div>
+          <div class="panel highlight-panel">
+            <h3>What I bring</h3>
+            <p><strong>Accounting knowledge:</strong> transaction recording, bank reconciliation, GSTR-1 and GSTR-2B reconciliation support.</p>
+            <p><strong>Analytics skills:</strong> SQL queries, Excel analysis, data validation and Power BI dashboards.</p>
+            <p><strong>Education:</strong> Bachelor of Commerce, R.H. Patel College of Commerce, Ahmedabad (2023–2026).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Technical toolkit</div>
+          <h2 class="section-title">Skills I use to work with data.</h2>
+          <p class="section-intro">A practical mix of analytics, reporting and accounting tools.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>SQL</h3><p>MySQL, joins, aggregations, GROUP BY, HAVING, CASE WHEN and subqueries.</p></article>
+          <article class="skill-card"><h3>Advanced Excel</h3><p>PivotTables, VLOOKUP, XLOOKUP, SUMIFS, data cleaning, charts and dashboards.</p></article>
+          <article class="skill-card"><h3>Power BI</h3><p>Data modeling, DAX measures, interactive dashboards and KPI tracking.</p></article>
+          <article class="skill-card"><h3>Data Analysis</h3><p>Data cleaning, KPI analysis, trend analysis and data validation.</p></article>
+          <article class="skill-card"><h3>Accounting</h3><p>Sales, purchase, expense, journal and bank transactions; bank reconciliation.</p></article>
+          <article class="skill-card"><h3>Accounting Tools</h3><p>Tally Prime, RealBooks and GST Portal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Selected work</div>
+          <h2 class="section-title">Projects that put the skills into practice.</h2>
+          <p class="section-intro">Two end-to-end projects combining SQL, Excel and Power BI to explore business and financial performance.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-label">Project 01 · Finance</div>
+              <h3>Finance Performance &amp; Budget Analysis</h3>
+              <p>SQL · Excel · Power BI</p>
+            </div>
+            <div class="project-body">
+              <p>Analysed <span class="project-metric">305 financial records</span> across five departments to evaluate revenue, expenses, profitability and budget performance.</p>
+              <ul>
+                <li>Wrote 20 MySQL queries covering departmental performance, monthly trends and budget variance.</li>
+                <li>Built Excel analysis and a two-page Power BI dashboard to monitor financial KPIs.</li>
+                <li>Reported ₹68.61 lakh revenue, ₹21.09 lakh net profit and 130.8% budget achievement.</li>
+              </ul>
+              <a class="project-link" href="https://github.com/prembhadoriya" target="_blank" rel="noopener">View project on GitHub ↗</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top alt">
+              <div class="project-label">Project 02 · E-commerce</div>
+              <h3>E-Commerce Sales Analysis</h3>
+              <p>SQL · Excel · Power BI</p>
+            </div>
+            <div class="project-body">
+              <p>Analysed <span class="project-metric">150 e-commerce orders</span> to understand revenue, customer, product and monthly sales performance.</p>
+              <ul>
+                <li>Used MySQL joins, aggregations, filtering, CASE WHEN, HAVING and subqueries.</li>
+                <li>Used Excel lookups, PivotTables, formulas, data cleaning and charts.</li>
+                <li>Created an interactive Power BI dashboard with DAX measures for revenue, orders, AOV and sales trends.</li>
+              </ul>
+              <a class="project-link" href="https://github.com/prembhadoriya" target="_blank" rel="noopener">View project on GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Experience</div>
+          <h2 class="section-title">Professional experience.</h2>
+        </div>
+        <article class="panel experience-card">
+          <h3>Accountant · Pariyani Association</h3>
+          <div class="experience-meta">September 2024 – Present</div>
+          <ul>
+            <li>Managed daily sales, purchase, expense, journal and bank transactions using Tally Prime and RealBooks.</li>
+            <li>Performed bank reconciliation and GSTR-2B reconciliation to identify transaction mismatches.</li>
+            <li>Prepared and filed GSTR-1 returns and maintained TDS records to support tax compliance.</li>
+            <li>Prepared Excel-based reports and MIS reports for financial tracking and management reviews.</li>
+            <li>Processed mutual fund and share transactions using CompuTax and supported new trainees in daily accounting operations.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-kicker">Contact</div>
+        <h2 class="section-title">Let's connect.</h2>
+        <p class="section-intro">I'm interested in opportunities in accounting, MIS reporting and data analytics.</p>
+        <div class="contact-box">
+          <p>Replace the placeholder links below with your verified contact profiles before publishing.</p>
+          <div class="social-links">
+            <a href="https://github.com/prembhadoriya" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="#" aria-label="Add your LinkedIn profile URL">LinkedIn</a>
+            <a href="#" aria-label="Add your X profile URL">X / Twitter</a>
+            <a href="mailto:ADD-YOUR-EMAIL">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Prem Bhadoriya · Built with HTML and CSS</div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
