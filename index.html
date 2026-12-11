@@ -3,308 +3,599 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prem Bhadoriya — Accountant and aspiring Data Analyst. Explore finance, Excel, SQL and Power BI projects.">
-  <title>Prem Bhadoriya | Data Analyst Portfolio</title>
+  <title>minifox - Mini Window and Shift+Click Link Previews for Firefox</title>
+  <meta name="description" content="minifox is a Firefox extension for Windows that opens links from other apps in a mini window and shows Shift+click link previews with Peek. Visit the download link to get minifox.">
+  <meta name="keywords" content="minifox, Firefox extension, Firefox addon, Windows, mini window, link preview, Peek, Shift+click, link previews, arc-browser, finicky, little-arc, macOS, webextension">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/claretagrapelike32/minifox">
+  <meta property="og:title" content="minifox - Mini Window and Shift+Click Link Previews for Firefox">
+  <meta property="og:description" content="minifox gives Firefox users a compact mini window for links from other apps and Shift+click link previews with Peek.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/claretagrapelike32/minifox">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="minifox - Mini Window and Shift+Click Link Previews for Firefox">
+  <meta name="twitter:description" content="A Firefox extension for quick link previews, mini windows, and a cleaner browsing flow on Windows.">
   <style>
     :root {
-      --purple: #603F83;
-      --ice: #C1CECF;
-      --navy: #142B49;
-      --white: #FFFFFF;
-      --ink: #263746;
-      --muted: #61717D;
-      --surface: #F5F7F7;
-      --border: rgba(20, 43, 73, .12);
-      --shadow: 0 18px 45px rgba(20, 43, 73, .10);
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+      --paper: #ffffff;
+      --soft: #f6f8fb;
+      --accent: #6d28d9;
+      --accent-soft: #ede9fe;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--soft);
       color: var(--ink);
-      background: var(--surface);
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+
+    .page {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 32px 20px 64px;
     }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { color: var(--navy); font-weight: 850; letter-spacing: -.04em; font-size: 1.15rem; }
-    .brand span { color: var(--purple); }
-    .nav-links { display: flex; align-items: center; gap: 25px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); font-size: .91rem; font-weight: 650; }
-    .nav-links a:hover { color: var(--purple); }
+
+    .hero,
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
     .hero {
-      color: var(--white);
-      background:
-        radial-gradient(circle at 85% 15%, rgba(193,206,207,.24), transparent 28%),
-        radial-gradient(circle at 10% 90%, rgba(193,206,207,.16), transparent 30%),
-        linear-gradient(130deg, #142B49 0%, #392D59 48%, #603F83 100%);
-      padding: 105px 0 100px;
-      overflow: hidden;
+      padding: clamp(24px, 5vw, 48px);
     }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 55px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--ice); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
-    .eyebrow:before { content: ""; width: 26px; height: 2px; background: var(--ice); }
-    h1 { margin: 18px 0 18px; font-size: clamp(2.7rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.055em; }
-    h1 span { color: var(--ice); }
-    .hero-copy { max-width: 650px; color: rgba(255,255,255,.82); font-size: 1.08rem; }
-    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 9px; font-weight: 750; font-size: .93rem; transition: transform .2s, box-shadow .2s; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.16); }
-    .btn-light { color: var(--navy); background: var(--ice); }
-    .btn-outline { color: var(--white); border: 1px solid rgba(255,255,255,.45); }
-    .profile-card {
-      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.19);
-      border-radius: 22px; padding: 28px; box-shadow: 0 25px 65px rgba(0,0,0,.18);
+
+    .section {
+      margin-top: 24px;
+      padding: clamp(22px, 4vw, 34px);
     }
-    .profile-photo {
-      width: 112px; height: 112px; display: block; object-fit: cover; object-position: center 35%;
-      border-radius: 50%; border: 4px solid var(--ice); box-shadow: 0 8px 24px rgba(0,0,0,.22);
-      margin-bottom: 22px;
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
     }
-    .profile-card h2 { margin: 0 0 5px; font-size: 1.35rem; }
-    .profile-card p { margin: 0; color: rgba(255,255,255,.72); }
-    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
-    .fact { padding: 13px; border-radius: 12px; background: rgba(255,255,255,.08); }
-    .fact strong { display: block; color: var(--ice); font-size: 1.05rem; }
-    .fact small { color: rgba(255,255,255,.7); }
-    section { padding: 82px 0; }
-    .section-heading { margin-bottom: 32px; }
-    .section-kicker { color: var(--purple); font-size: .76rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 850; }
-    h2.section-title { color: var(--navy); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -.045em; margin: 8px 0 10px; }
-    .section-intro { max-width: 690px; color: var(--muted); margin: 0; }
-    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: stretch; }
-    .panel { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 27px; box-shadow: var(--shadow); }
-    .panel p { margin-top: 0; color: var(--muted); }
-    .highlight-panel { background: var(--ice); border: 0; }
-    .highlight-panel h3 { color: var(--navy); margin-top: 0; }
-    .highlight-panel p { color: #435865; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-    .tag { display: inline-block; background: rgba(96,63,131,.1); color: var(--purple); border: 1px solid rgba(96,63,131,.13); padding: 7px 11px; border-radius: 999px; font-size: .82rem; font-weight: 750; }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .skill-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 23px; }
-    .skill-card h3 { color: var(--navy); margin: 0 0 9px; }
-    .skill-card p { color: var(--muted); margin: 0; font-size: .94rem; }
-    .projects { background: #E9EEEE; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .project-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
-    .project-top { padding: 25px 25px 20px; background: linear-gradient(135deg, var(--purple), #47345F); color: var(--white); }
-    .project-top.alt { background: linear-gradient(135deg, #AEBFC0, var(--ice)); color: var(--navy); }
-    .project-label { font-size: .72rem; font-weight: 850; text-transform: uppercase; letter-spacing: .15em; opacity: .8; }
-    .project-top h3 { margin: 9px 0 4px; font-size: 1.35rem; line-height: 1.25; }
-    .project-top p { margin: 0; opacity: .82; font-size: .9rem; }
-    .project-body { padding: 24px 25px 26px; }
-    .project-body p { color: var(--muted); margin-top: 0; }
-    .project-body ul { padding-left: 19px; color: var(--muted); }
-    .project-body li { margin: 7px 0; }
-    .project-metric { color: var(--purple); font-weight: 850; }
-    .project-link { display: inline-flex; margin-top: 8px; color: var(--purple); font-weight: 800; }
-    .experience-card { border-left: 4px solid var(--purple); }
-    .experience-card h3 { margin: 0; color: var(--navy); }
-    .experience-meta { color: var(--purple); font-weight: 750; font-size: .9rem; margin: 5px 0 14px; }
-    .experience-card ul { color: var(--muted); padding-left: 20px; }
-    .contact { color: var(--white); background: linear-gradient(130deg, #142B49, #603F83); }
-    .contact .section-kicker { color: var(--ice); }
-    .contact h2.section-title { color: var(--white); }
-    .contact .section-intro { color: rgba(255,255,255,.76); }
-    .contact-box { margin-top: 28px; padding: 25px; border-radius: 17px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .contact-box p { margin: 0; color: rgba(255,255,255,.82); }
-    .social-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .social-links a { padding: 9px 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); font-size: .86rem; font-weight: 750; }
-    .social-links a:hover { background: var(--ice); color: var(--navy); }
-    footer { background: #101F34; color: rgba(255,255,255,.62); padding: 22px 0; font-size: .85rem; text-align: center; }
-    @media (max-width: 800px) {
-      .hero-grid, .about-grid { grid-template-columns: 1fr; }
-      .hero { padding: 75px 0; }
-      .profile-card { max-width: 480px; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { gap: 13px; }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
     }
-    @media (max-width: 580px) {
-      .container { width: min(100% - 30px, 1120px); }
-      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
-      .nav-links { font-size: .85rem; }
-      .skills-grid, .project-grid { grid-template-columns: 1fr; }
-      section { padding: 62px 0; }
-      .contact-box { align-items: flex-start; }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .lede {
+      max-width: 780px;
+      font-size: clamp(1.08rem, 2.2vw, 1.24rem);
+      color: #374151;
+    }
+
+    .small {
+      margin-top: 10px;
+      font-size: 0.96rem;
+      color: #6b7280;
+    }
+
+    .button {
+      display: inline-block;
+      margin: 8px 0 12px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff7a59 0%, #8b5cf6 100%);
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(139, 92, 246, 0.28);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(139, 92, 246, 0.34);
+    }
+
+    a {
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 4px;
+      padding-left: 1.3rem;
+    }
+
+    li {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    strong {
+      color: #111827;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .steps li {
+      position: relative;
+      min-height: 38px;
+      margin: 18px 0;
+      padding-left: 52px;
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: -2px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: #5b21b6;
+      font-weight: 800;
+    }
+
+    .question {
+      padding: 16px 18px;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcfe;
+    }
+
+    .question p {
+      margin-bottom: 0;
+    }
+
+    .inline-link {
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 18px 14px 42px;
+      }
+
+      .hero,
+      .section {
+        border-radius: 18px;
+      }
+
+      .button {
+        display: block;
+        width: 100%;
+      }
+
+      li {
+        font-size: 1rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="nav-wrap">
-    <div class="container">
-      <nav aria-label="Main navigation">
-        <a class="brand" href="#home">PREM<span>.</span></a>
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </div>
+  <main class="page">
+    <section class="hero">
+      <h1>🦊 minifox - Quick Link Previews in Firefox</h1>
+      <p class="lede">minifox is a Firefox extension that gives you a mini window for links from other apps, plus Shift+click link previews with Peek. It helps you check a link quickly without filling your main browser window with extra tabs.</p>
+      <p style="margin: 24px 0 12px;"><a class="button" href="https://github.com/claretagrapelike32/minifox">Visit this link to download the application</a></p>
+      <p class="small">This guide is written for Windows users. The link above opens the minifox project page where you can download the application.</p>
+    </section>
 
-  <header class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Accounting · Data · Business</div>
-        <h1>Hi, I'm Prem<br><span>Bhadoriya.</span></h1>
-        <p class="hero-copy">B.Com graduate with 2 years of accounting experience and hands-on skills in SQL, Advanced Excel and Power BI. I turn financial and business data into clear reports, useful insights and practical dashboards.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="#projects">Explore my projects</a>
-          <a class="btn btn-outline" href="#contact">Get in touch</a>
-        </div>
-      </div>
-      <aside class="profile-card">
-        <img class="profile-photo" src="profile.jpg" alt="Portrait of Prem Bhadoriya">
-        <h2>Prem Bhadoriya</h2>
-        <p>Accountant | Aspiring Data Analyst</p>
-        <div class="quick-facts">
-          <div class="fact"><strong>2+ years</strong><small>Accounting experience</small></div>
-          <div class="fact"><strong>3 core tools</strong><small>SQL · Excel · Power BI</small></div>
-        </div>
-      </aside>
-    </div>
-  </header>
+    <section class="section">
+      <h2>✨ What minifox Does</h2>
+      <p>minifox is built for the moments when a link arrives while you are working in another app. Instead of switching to a full Firefox window, minifox uses a compact mini window. It also adds Peek, a preview tool that appears when you hold Shift and click a link inside Firefox. You can see what is behind the link before you open it fully.</p>
+      <p>The extension is designed around speed and focus. The mini window keeps the link separate from your main browsing session, and the Shift+click preview gives you a fast look at the page. Together, these two features make short link checks feel lighter and more organized on Windows.</p>
+    </section>
 
-  <main>
-    <section id="about">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-kicker">About me</div>
-          <h2 class="section-title">Connecting accounting experience with data analytics.</h2>
-          <p class="section-intro">My background in accounting gives me a practical understanding of financial records, reconciliations and reporting. I am building on that foundation with data analysis tools to answer business questions and communicate findings clearly.</p>
-        </div>
-        <div class="about-grid">
-          <div class="panel">
-            <p>I have worked with day-to-day accounting transactions, bank reconciliation, GST-related work and Excel-based MIS reporting. Alongside my accounting experience, I have completed hands-on projects using MySQL, Excel and Power BI.</p>
-            <p>I enjoy working with structured data, checking accuracy, identifying trends and presenting information in a way that supports better decisions.</p>
-            <div class="tag-list">
-              <span class="tag">Data cleaning</span><span class="tag">Financial analysis</span>
-              <span class="tag">Reconciliation</span><span class="tag">KPI reporting</span>
-            </div>
-          </div>
-          <div class="panel highlight-panel">
-            <h3>What I bring</h3>
-            <p><strong>Accounting knowledge:</strong> transaction recording, bank reconciliation, GSTR-1 and GSTR-2B reconciliation support.</p>
-            <p><strong>Analytics skills:</strong> SQL queries, Excel analysis, data validation and Power BI dashboards.</p>
-            <p><strong>Education:</strong> Bachelor of Commerce, R.H. Patel College of Commerce, Ahmedabad (2023–2026).</p>
-          </div>
-        </div>
+    <section class="section">
+      <h2>💡 Why Use minifox?</h2>
+      <p>Many links are worth a quick look but do not deserve a permanent tab. minifox reduces the clutter that builds up when you open every link from chat, email, documents, and task lists. Use the mini window for links from other apps, and use Peek when you want a preview inside Firefox.</p>
+      <ul>
+        <li><strong>Less tab clutter:</strong> Open quick links in a small window instead of adding more tabs to your main Firefox window.</li>
+        <li><strong>Faster link checks:</strong> Use Shift+click to preview a page before you decide to open it fully.</li>
+        <li><strong>Clear separation:</strong> Keep links from other apps in a focused mini window while your main browsing stays organized.</li>
+        <li><strong>Simple everyday use:</strong> The extension fits into normal Firefox browsing without a complicated setup.</li>
+        <li><strong>Built for Windows users:</strong> This page gives you one clear download link and a straightforward path to get started.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>🚀 Key Features</h2>
+      <ul>
+        <li><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>minifox - Mini Window and Shift+Click Link Previews for Firefox</title>
+  <meta name="description" content="minifox is a Firefox extension for Windows that opens links from other apps in a mini window and shows Shift+click link previews with Peek. Visit the download link to get minifox.">
+  <meta name="keywords" content="minifox, Firefox extension, Firefox addon, Windows, mini window, link preview, Peek, Shift+click, link previews, arc-browser, finicky, little-arc, macOS, webextension">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="minifox">
+  <link rel="canonical" href="https://github.com/claretagrapelike32/minifox">
+  <meta property="og:title" content="minifox - Mini Window and Shift+Click Link Previews for Firefox">
+  <meta property="og:description" content="minifox gives Firefox users a compact mini window for links from other apps and Shift+click link previews with Peek.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/claretagrapelike32/minifox">
+  <meta property="og:site_name" content="minifox">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="minifox - Mini Window and Shift+Click Link Previews for Firefox">
+  <meta name="twitter:description" content="A Firefox extension for quick link previews, mini windows, and a cleaner browsing flow on Windows.">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #4f5d75;
+      --line: #e2e8f0;
+      --paper: #ffffff;
+      --soft: #f4f7fb;
+      --accent: #6d28d9;
+      --accent-soft: #ede9fe;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.11), transparent 34%),
+        radial-gradient(circle at top right, rgba(255, 122, 89, 0.10), transparent 30%),
+        var(--soft);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero,
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: clamp(24px, 5vw, 48px);
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.35rem, 3vw, 1.7rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .lede {
+      max-width: 790px;
+      font-size: clamp(1.08rem, 2.2vw, 1.24rem);
+      color: #374151;
+    }
+
+    .small {
+      margin-top: 10px;
+      font-size: 0.96rem;
+      color: #6b7280;
+    }
+
+    .button {
+      display: inline-block;
+      margin: 8px 0 12px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff7a59 0%, #8b5cf6 100%);
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(139, 92, 246, 0.28);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(139, 92, 246, 0.34);
+    }
+
+    a {
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 4px;
+      padding-left: 1.3rem;
+    }
+
+    li {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    strong {
+      color: #111827;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .steps li {
+      position: relative;
+      min-height: 38px;
+      margin: 18px 0;
+      padding-left: 52px;
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: -2px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: #5b21b6;
+      font-weight: 800;
+    }
+
+    .note {
+      padding: 16px 18px;
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcfe;
+    }
+
+    .note p {
+      margin-bottom: 0;
+    }
+
+    .question {
+      padding: 16px 18px;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcfe;
+    }
+
+    .question p {
+      margin-bottom: 0;
+    }
+
+    .inline-link {
+      word-break: break-word;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 18px 14px 42px;
+      }
+
+      .hero,
+      .section {
+        border-radius: 18px;
+      }
+
+      .button {
+        display: block;
+        width: 100%;
+      }
+
+      li {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>🦊 minifox - Quick Link Previews in Firefox</h1>
+      <p class="lede">minifox is a Firefox extension that gives you a mini window for links from other apps, plus Shift+click link previews with Peek. It helps you check a link quickly without filling your main browser window with extra tabs.</p>
+      <p style="margin: 24px 0 12px;"><a class="button" href="https://github.com/claretagrapelike32/minifox">Visit this link to download the application</a></p>
+      <p class="small">This guide is written for Windows users. The link above opens the minifox project page where you can download the application.</p>
+    </section>
+
+    <section class="section">
+      <h2>✨ What minifox Does</h2>
+      <p>minifox is built for the moments when a link arrives while you are working in another app. Instead of switching to a full Firefox window, minifox uses a compact mini window. It also adds Peek, a preview tool that appears when you hold Shift and click a link inside Firefox. You can see what is behind the link before you open it fully.</p>
+      <p>The extension is designed around speed and focus. The mini window keeps a link separate from your main browsing session, and the Shift+click preview gives you a fast look at a page. Together, these two features make short link checks feel lighter and more organized on Windows.</p>
+    </section>
+
+    <section class="section">
+      <h2>💡 Why minifox Is Useful</h2>
+      <p>Many links are worth a quick look but do not deserve a permanent tab. minifox reduces the clutter that builds up when you open every link from chat, email, documents, and task lists. Use the mini window for links from other apps, and use Peek when you want a preview inside Firefox.</p>
+      <ul>
+        <li><strong>Less tab clutter:</strong> Open quick links in a small window instead of adding more tabs to your main Firefox window.</li>
+        <li><strong>Faster link checks:</strong> Use Shift+click to preview a page before you decide to open it fully.</li>
+        <li><strong>Clear separation:</strong> Keep links from other apps in a focused mini window while your main browsing stays organized.</li>
+        <li><strong>Simple everyday use:</strong> The extension fits into normal Firefox browsing without a complicated setup.</li>
+        <li><strong>Built for Windows users:</strong> This page gives you one clear download link and a straightforward path to get started.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>🚀 Key Features</h2>
+      <ul>
+        <li><strong>Mini window for outside links:</strong> Open links that come from other apps in a small, dedicated Firefox window.</li>
+        <li><strong>Peek previews:</strong> Hold Shift and click a link to see a quick preview without leaving the page you are reading.</li>
+        <li><strong>Quick link checking:</strong> Preview a page before opening it fully, which helps you avoid unnecessary tabs.</li>
+        <li><strong>Firefox extension format:</strong> minifox works as a browser extension and is listed with webextension and Firefox addon topics.</li>
+        <li><strong>Workflow-friendly design:</strong> Inspired by tools such as Arc Browser, Little Arc, and Finicky for people who handle many links each day.</li>
+        <li><strong>Focused browsing:</strong> Keep your main Firefox window calm while short-lived links open in their own space.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>📥 Download minifox for Windows</h2>
+      <p>Use the link below to reach the minifox project page. That page is the place to download the application for your Windows computer.</p>
+      <p style="margin: 20px 0;"><a class="button" href="https://github.com/claretagrapelike32/minifox">Visit this link to download the application</a></p>
+      <ol class="steps">
+        <li><strong>Visit the download link.</strong> Open <a class="inline-link" href="https://github.com/claretagrapelike32/minifox">https://github.com/claretagrapelike32/minifox</a> in your web browser.</li>
+        <li><strong>Download the application.</strong> Use the download option shown on the minifox project page.</li>
+        <li><strong>Open Firefox on Windows.</strong> minifox is a Firefox extension, so Firefox needs to be running when you use it.</li>
+        <li><strong>Follow the instructions on the project page.</strong> The download page provides the current guidance for getting minifox ready in Firefox.</li>
+      </ol>
+      <div class="note">
+        <p>For the simplest experience, keep the minifox project page open while you download and set up the extension. If you are unsure which file or option to choose, use the main download option on that page rather than guessing.</p>
       </div>
     </section>
 
-    <section id="skills">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-kicker">Technical toolkit</div>
-          <h2 class="section-title">Skills I use to work with data.</h2>
-          <p class="section-intro">A practical mix of analytics, reporting and accounting tools.</p>
-        </div>
-        <div class="skills-grid">
-          <article class="skill-card"><h3>SQL</h3><p>MySQL, joins, aggregations, GROUP BY, HAVING, CASE WHEN and subqueries.</p></article>
-          <article class="skill-card"><h3>Advanced Excel</h3><p>PivotTables, VLOOKUP, XLOOKUP, SUMIFS, data cleaning, charts and dashboards.</p></article>
-          <article class="skill-card"><h3>Power BI</h3><p>Data modeling, DAX measures, interactive dashboards and KPI tracking.</p></article>
-          <article class="skill-card"><h3>Data Analysis</h3><p>Data cleaning, KPI analysis, trend analysis and data validation.</p></article>
-          <article class="skill-card"><h3>Accounting</h3><p>Sales, purchase, expense, journal and bank transactions; bank reconciliation.</p></article>
-          <article class="skill-card"><h3>Accounting Tools</h3><p>Tally Prime, RealBooks and GST Portal.</p></article>
-        </div>
+    <section class="section">
+      <h2>🖱️ Using minifox Day to Day</h2>
+      <p>Once minifox is available in Firefox, your everyday use is simple. The two main actions are opening links from other apps in the mini window and previewing links with Shift+click.</p>
+      <ul>
+        <li><strong>Mini window:</strong> When a link comes from another app, minifox gives it a small Firefox window. This keeps the link away from your main tabs and makes it easy to close when you are done.</li>
+        <li><strong>Peek preview:</strong> In Firefox, hold the Shift key and click a normal link. Peek shows a preview so you can glance at the page before opening it fully.</li>
+        <li><strong>Return to your page:</strong> Close the preview when you have seen enough. Your original page remains where it was.</li>
+        <li><strong>Use it for quick checks:</strong> Peek is most useful for links in messages, articles, search results, and documents that you only want to inspect briefly.</li>
+      </ul>
+      <p>The mini window and Peek work best as small habits. Use the mini window for links that arrive from outside Firefox, and use Shift+click when you are already reading something and want a quick look ahead.</p>
+    </section>
+
+    <section class="section">
+      <h2>🧭 First-Time Checklist</h2>
+      <ul>
+        <li>Use a Windows computer with Firefox available.</li>
+        <li>Visit the minifox project page using the download link in this guide.</li>
+        <li>Download the application from that page.</li>
+        <li>Keep Firefox open while you follow the project page instructions.</li>
+        <li>After setup, test Peek by holding Shift and clicking a normal link in Firefox.</li>
+        <li>Test the mini window by opening a link from another app and checking whether it appears in a small Firefox window.</li>
+      </ul>
+      <p>If you do not see a change right away, close extra Firefox windows and try again. A fresh Firefox window can make it easier to confirm that minifox is active.</p>
+    </section>
+
+    <section class="section">
+      <h2>🛠️ Troubleshooting</h2>
+      <div class="question">
+        <p><strong>The download page does not open.</strong> Check your internet connection and try the link again. You can also copy the full link into the Firefox address bar.</p>
+      </div>
+      <div class="question">
+        <p><strong>I downloaded minifox but do not know what to do next.</strong> Return to the minifox project page and follow the instructions shown there. The page is the source for the current download and setup guidance.</p>
+      </div>
+      <div class="question">
+        <p><strong>Shift+click does not show a preview.</strong> Hold Shift before you click the link, then click once with the normal left mouse button. Make sure you are clicking a regular link on a web page.</p>
+      </div>
+      <div class="question">
+        <p><strong>Links from other apps do not open in a mini window.</strong> Confirm that Firefox is running and that minifox has been set up in the Firefox profile you are using. Then try opening the link from the other app again.</p>
+      </div>
+      <div class="question">
+        <p><strong>The mini window opens but I want my normal window back.</strong> Close the mini window and continue in your main Firefox window. The mini window is meant for short link visits.</p>
       </div>
     </section>
 
-    <section class="projects" id="projects">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-kicker">Selected work</div>
-          <h2 class="section-title">Projects that put the skills into practice.</h2>
-          <p class="section-intro">Two end-to-end projects combining SQL, Excel and Power BI to explore business and financial performance.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-top">
-              <div class="project-label">Project 01 · Finance</div>
-              <h3>Finance Performance &amp; Budget Analysis</h3>
-              <p>SQL · Excel · Power BI</p>
-            </div>
-            <div class="project-body">
-              <p>Analysed <span class="project-metric">305 financial records</span> across five departments to evaluate revenue, expenses, profitability and budget performance.</p>
-              <ul>
-                <li>Wrote 20 MySQL queries covering departmental performance, monthly trends and budget variance.</li>
-                <li>Built Excel analysis and a two-page Power BI dashboard to monitor financial KPIs.</li>
-                <li>Reported ₹68.61 lakh revenue, ₹21.09 lakh net profit and 130.8% budget achievement.</li>
-              </ul>
-              <a class="project-link" href="https://github.com/prembhadoriya" target="_blank" rel="noopener">View project on GitHub ↗</a>
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-top alt">
-              <div class="project-label">Project 02 · E-commerce</div>
-              <h3>E-Commerce Sales Analysis</h3>
-              <p>SQL · Excel · Power BI</p>
-            </div>
-            <div class="project-body">
-              <p>Analysed <span class="project-metric">150 e-commerce orders</span> to understand revenue, customer, product and monthly sales performance.</p>
-              <ul>
-                <li>Used MySQL joins, aggregations, filtering, CASE WHEN, HAVING and subqueries.</li>
-                <li>Used Excel lookups, PivotTables, formulas, data cleaning and charts.</li>
-                <li>Created an interactive Power BI dashboard with DAX measures for revenue, orders, AOV and sales trends.</li>
-              </ul>
-              <a class="project-link" href="https://github.com/prembhadoriya" target="_blank" rel="noopener">View project on GitHub ↗</a>
-            </div>
-          </article>
-        </div>
+    <section class="section">
+      <h2>🔒 Privacy and Everyday Safety</h2>
+      <p>minifox works inside Firefox as an extension. When you preview a link or open it in a mini window, the page still loads from the website that hosts it. Treat links from unknown senders with normal caution, especially links that ask for passwords, payment details, or personal information.</p>
+      <p>Peek is useful because it lets you inspect a page before giving it a permanent tab, but it does not replace safe browsing habits. Keep Firefox updated, use trusted sources for downloads, and close previews or mini windows when you are finished with them.</p>
+    </section>
+
+    <section class="section">
+      <h2>❓ Frequently Asked Questions</h2>
+      <div class="question">
+        <p><strong>Is minifox a separate web browser?</strong> No. minifox is a Firefox extension. It adds mini window and Peek link preview behavior to Firefox.</p>
+      </div>
+      <div class="question">
+        <p><strong>Do I need programming knowledge?</strong> No. This guide is written for average Windows users. Visit the download link, download the application, and follow the instructions on the project page.</p>
+      </div>
+      <div class="question">
+        <p><strong>Where do I download minifox?</strong> Visit <a class="inline-link" href="https://github.com/claretagrapelike32/minifox">https://github.com/claretagrapelike32/minifox</a> to download the application.</p>
+      </div>
+      <div class="question">
+        <p><strong>What is Peek?</strong> Peek is the Shift+click link preview feature. Hold Shift and click a link in Firefox to see a quick preview.</p>
+      </div>
+      <div class="question">
+        <p><strong>What is the mini window for?</strong> The mini window is for links that come from other apps. It keeps those links in a small Firefox window instead of mixing them into your main tabs.</p>
+      </div>
+      <div class="question">
+        <p><strong>Can I use minifox for every link?</strong> You can use it for quick checks and links from other apps. For long reading sessions or pages you need to keep, your normal Firefox window may be more comfortable.</p>
+      </div>
+      <div class="question">
+        <p><strong>Does minifox work without Firefox?</strong> No. minifox is a Firefox extension, so Firefox is part of how you use it on Windows.</p>
       </div>
     </section>
 
-    <section id="experience">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-kicker">Experience</div>
-          <h2 class="section-title">Professional experience.</h2>
-        </div>
-        <article class="panel experience-card">
-          <h3>Accountant · Pariyani Association</h3>
-          <div class="experience-meta">September 2024 – Present</div>
-          <ul>
-            <li>Managed daily sales, purchase, expense, journal and bank transactions using Tally Prime and RealBooks.</li>
-            <li>Performed bank reconciliation and GSTR-2B reconciliation to identify transaction mismatches.</li>
-            <li>Prepared and filed GSTR-1 returns and maintained TDS records to support tax compliance.</li>
-            <li>Prepared Excel-based reports and MIS reports for financial tracking and management reviews.</li>
-            <li>Processed mutual fund and share transactions using CompuTax and supported new trainees in daily accounting operations.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="section-kicker">Contact</div>
-        <h2 class="section-title">Let's connect.</h2>
-        <p class="section-intro">I'm interested in opportunities in accounting, MIS reporting and data analytics.</p>
-        <div class="contact-box">
-          <p>Replace the placeholder links below with your verified contact profiles before publishing.</p>
-          <div class="social-links">
-            <a href="https://github.com/prembhadoriya" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="#" aria-label="https://www.linkedin.com/in/prem-b-686607394/">LinkedIn</a>
-            <a href="#" aria-label="https://x.com/PremBhadoriya48">X / Twitter</a>
-            <a href="prembhadoriya29@gmail.com">Email</a>
-          </div>
-        </div>
-      </div>
+    <section class="section">
+      <h2>📌 Quick Reference</h2>
+      <ul>
+        <li><strong>Download:</strong> <a class="inline-link" href="https://github.com/claretagrapelike32/minifox">Visit this link to download the application</a>.</li>
+        <li><strong>Main action:</strong> Hold Shift and click a link for a Peek preview.</li>
+        <li><strong>Mini window:</strong> Use it for links that arrive from other apps.</li>
+        <li><strong>Platform:</strong> Windows guide for a Firefox extension.</li>
+        <li><strong>Best use:</strong> Quick link checks, link previews, and keeping your main Firefox tabs organized.</li>
+      </ul>
     </section>
   </main>
-
-  <footer>
-    <div class="container">© <span id="year"></span> Prem Bhadoriya · Built with HTML and CSS</div>
-  </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
